@@ -1,0 +1,50 @@
+{% extends 'rfcell/base.html' %}
+
+{% block title %}Pedido Realizado | RFCell{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+    <div class="container" style="padding-top: 120px; padding-bottom: 80px;">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div class="panel" style="text-align: center; padding: 48px 32px;">
+                <div style="font-size: 64px; margin-bottom: 24px;">✅</div>
+                
+                <h1 class="page-title">Pedido Realizado!</h1>
+                <p style="color: var(--gray-600); font-size: 18px; margin-bottom: 32px;">
+                    Seu pedido foi criado com sucesso e está sendo processado.
+                </p>
+
+                <div class="cart-summary" style="margin: 32px 0; text-align: left; box-shadow: none; border: 2px solid var(--gray-200);">
+                    <div class="summary-line">
+                        <span>Número do Pedido</span>
+                        <strong style="color: var(--primary);">#{{ pedido.id }}</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Status</span>
+                        <span class="item-variation">{{ pedido.get_status_display }}</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total</span>
+                        <span>R$ {{ pedido.total }}</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <a href="{% url 'rfcell:home' %}" class="btn-hero-primary">
+                        <span>Continuar Comprando</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    
+                    <p style="font-size: 14px; color: var(--gray-500); margin-top: 16px;">
+                        Você receberá um e-mail com os detalhes do pedido e o código de rastreamento.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

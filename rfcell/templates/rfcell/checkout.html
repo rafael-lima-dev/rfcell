@@ -1,0 +1,143 @@
+{% extends 'rfcell/base.html' %}
+
+{% block title %}Checkout | RFCell{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+    <div class="container" style="padding-top: 100px; padding-bottom: 80px;">
+        <h1 class="page-title">Finalizar Compra</h1>
+
+        {% if itens %}
+            <div class="checkout-grid">
+                <div>
+                    <div class="panel" style="margin-bottom: 24px;">
+                        <h2 style="margin-bottom: 20px;">Itens do Pedido</h2>
+                        <div class="checkout-items">
+                            {% for item in itens %}
+                            <div class="checkout-item">
+                                <div class="item-info">
+                                    <strong>{{ item.nome }}</strong>
+                                    {% if item.variacao_label %}
+                                        <span class="item-variation">{{ item.variacao_label }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="item-qty">{{ item.quantidade }}x</div>
+                                <div class="item-price">R$ {{ item.subtotal }}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    {% if enderecos %}
+                        <div class="panel">
+                            <h2 style="margin-bottom: 20px;">Endereço de Entrega</h2>
+                            <form method="post">
+                                {% csrf_token %}
+                                <div class="form-group">
+                                    <label class="form-label">Selecione um endereço:</label>
+                                    <select name="endereco_id" class="variation-select" required>
+                                        {% for e in enderecos %}
+                                            <option value="{{ e.id }}">{{ e }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn-add-to-cart">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    Confirmar Pedido
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <div class="panel" style="background: #FEF3C7; border-color: #FDE68A;">
+                            <h2 style="margin-bottom: 12px;">Endereço de Entrega</h2>
+                            <p style="color: #92400E;">Você ainda não tem endereço cadastrado. Por favor, cadastre um endereço no admin para continuar.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="cart-summary panel" style="position: sticky; top: 100px;">
+                    <h2 class="summary-title">Resumo do Pedido</h2>
+                    
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <span>R$ {{ total }}</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Frete</span>
+                        <span>Grátis</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total</span>
+                        <span>R$ {{ total }}</span>
+                    </div>
+
+                    <div class="security-badge" style="margin-top: 20px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <span>Compra 100% Segura</span>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty panel">
+                <h3>Seu carrinho está vazio</h3>
+                <p>Adicione produtos antes de finalizar a compra.</p>
+                <a href="{% url 'rfcell:home' %}" class="btn-hero-primary" style="margin-top: 24px;">Ver Produtos</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 32px;
+    margin-top: 40px;
+}
+
+.checkout-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.checkout-item {
+    display: grid;
+    grid-template-columns: 2fr 0.5fr 1fr;
+    gap: 16px;
+    padding: 16px;
+    background: var(--gray-50);
+    border-radius: 8px;
+    align-items: center;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-qty {
+    text-align: center;
+    font-weight: 600;
+}
+
+.item-price {
+    text-align: right;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+@media (max-width: 1024px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+{% endblock %}

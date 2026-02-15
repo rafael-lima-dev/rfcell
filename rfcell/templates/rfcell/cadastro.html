@@ -1,0 +1,47 @@
+{% extends 'rfcell/base.html' %}
+
+{% block title %}Cadastro | RFCell{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+    <div class="container" style="padding-top: 120px; padding-bottom: 80px;">
+        <div style="max-width: 480px; margin: 0 auto;">
+            <div class="panel">
+                <div style="text-align: center; margin-bottom: 32px;">
+                    <h1 class="page-title">Criar Conta</h1>
+                    <p style="color: var(--gray-600); margin-top: 8px;">Cadastre-se para começar suas compras</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label class="form-label">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <span style="color: var(--danger); font-size: 0.875rem; margin-top: 4px; display: block;">
+                                    {{ field.errors.0 }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn-add-to-cart">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Criar Conta
+                    </button>
+                </form>
+
+                <p style="text-align: center; margin-top: 24px; color: var(--gray-600);">
+                    Já tem conta? <a href="{% url 'login' %}" style="color: var(--primary); font-weight: 600;">Entrar</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'rfcell/base.html' %}
+
+{% block title %}Entrar | RFCell{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+    <div class="container" style="padding-top: 120px; padding-bottom: 80px;">
+        <div style="max-width: 480px; margin: 0 auto;">
+            <div class="panel">
+                <div style="text-align: center; margin-bottom: 32px;">
+                    <h1 class="page-title">Bem-vindo de Volta</h1>
+                    <p style="color: var(--gray-600); margin-top: 8px;">Entre para continuar suas compras</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label class="form-label">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <span style="color: var(--danger); font-size: 0.875rem; margin-top: 4px; display: block;">
+                                    {{ field.errors.0 }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn-add-to-cart">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10,17 15,12 10,7"></polyline>
+                            <line x1="15" y1="12" x2="3" y2="12"></line>
+                        </svg>
+                        Entrar
+                    </button>
+                </form>
+
+                <p style="text-align: center; margin-top: 24px; color: var(--gray-600);">
+                    Ainda não tem conta? <a href="{% url 'rfcell:cadastro' %}" style="color: var(--primary); font-weight: 600;">Cadastrar</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
